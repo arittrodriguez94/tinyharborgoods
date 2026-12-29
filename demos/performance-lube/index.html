@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Performance Lube 915 | Oil Changes, Brakes and Diagnostics in El Paso</title>
+<meta name="description" content="Two El Paso shops, one crew. Express oil changes, brakes, AC, diagnostics and inspections at 905 Gateway S Blvd and 3548 Desert Meadows Rd. Call (915) 975-0650.">
+<meta name="theme-color" content="#f4f1e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f1e9;
+  --card:#fffdf7;
+  --ink:#14130f;
+  --soft:#4a4740;
+  --line:rgba(20,19,15,.14);
+  --line-2:rgba(20,19,15,.08);
+  --green:#0d6b3f;
+  --lime:#c9f24d;
+  --display:"Space Grotesk",system-ui,-apple-system,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 17px/1.6 var(--display);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:.98}
+p{margin:0;text-wrap:pretty}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:12px;z-index:99;background:var(--ink);color:var(--paper);padding:10px 16px;font-weight:700}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase}
+
+/* progress: segmented bar, different from a plain rail */
+.rail{position:fixed;top:0;left:0;right:0;height:3px;z-index:60;display:flex;gap:3px;padding:0 3px;background:transparent}
+.rail i{flex:1;background:rgba(20,19,15,.10)}
+.rail b{position:absolute;left:0;top:0;height:3px;background:var(--green);transform-origin:0 50%;transform:scaleX(0);width:100%}
+
+/* header */
+.top{position:sticky;top:0;z-index:55;background:rgba(244,241,233,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:-.02em;font-size:17px}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(13,107,63,.16);flex:0 0 auto}
+.brand span{color:var(--soft);font-weight:500;font-size:13px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.call{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;
+  background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;font-size:14.5px;
+  border-radius:999px;white-space:nowrap;transition:background .18s ease,transform .18s ease;
+}
+.call:hover{background:var(--green);transform:translateY(-1px)}
+.call:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (max-width:520px){.brand span{display:none}}
+
+/* ===== HERO ===== */
+.hero{padding:clamp(28px,5vh,56px) 0 clamp(28px,4.6vh,48px);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--green);margin-bottom:clamp(14px,2.2vh,22px)}
+.eyebrow s{display:block;width:24px;height:2px;background:var(--green);text-decoration:none}
+.hero h1{font-size:clamp(38px,6.9vw,78px);max-width:13ch}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line > span{display:block;transform:translateY(105%);animation:rise .85s cubic-bezier(.22,.68,.24,1) both}
+.hero h1 .line:nth-child(1) > span{animation-delay:.05s}
+.hero h1 .line:nth-child(2) > span{animation-delay:.15s}
+.hero h1 .line:nth-child(3) > span{animation-delay:.25s}
+.hero h1 .line:nth-child(4) > span{animation-delay:.35s}
+@keyframes rise{to{transform:translateY(0)}}
+.hi{position:relative;white-space:nowrap;isolation:isolate}
+.hi::after{
+  content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.34em;
+  background:var(--lime);z-index:-1;transform:scaleX(0);transform-origin:0 50%;
+  animation:wipe .7s .62s cubic-bezier(.22,.68,.24,1) both;
+}
+@keyframes wipe{to{transform:scaleX(1)}}
+.lede{margin-top:clamp(18px,2.8vh,26px);max-width:44ch;font-size:clamp(16.5px,1.95vw,19px);line-height:1.6;color:var(--soft)}
+.lede b{color:var(--ink);font-weight:500}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(20px,3vh,28px);align-items:center}
+.ghost{
+  display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:15px;text-decoration:none;
+  border-bottom:2px solid var(--ink);padding-bottom:1px;
+}
+.ghost:hover{color:var(--green);border-color:var(--green)}
+
+/* pit board */
+.board{border:1px solid var(--line);background:var(--card);border-radius:4px;overflow:hidden;animation:fadeUp .8s .5s cubic-bezier(.22,.68,.24,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper)}
+.board-head b{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
+.board-head em{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.slot{display:grid;gap:5px;padding:16px 18px;border-bottom:1px solid var(--line-2);text-decoration:none;transition:background .16s ease}
+.slot:last-child{border-bottom:0}
+.slot:hover{background:rgba(13,107,63,.05)}
+.slot .nm{display:flex;align-items:center;gap:8px;font-weight:500;font-size:15.5px}
+.slot .nm i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--green);letter-spacing:.1em}
+.slot .ad{font-size:13.5px;color:var(--soft);line-height:1.45}
+.slot .ph{font-family:var(--mono);font-size:14px;color:var(--ink);letter-spacing:.02em}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+
+/* ===== TICKER ===== */
+.ticker{border-bottom:1px solid var(--line);background:var(--ink);color:var(--paper);overflow:hidden;padding:13px 0}
+.tick-track{display:flex;width:max-content;animation:tick 30s linear infinite}
+.tick-track ul{display:flex;gap:0;margin:0;padding:0;list-style:none}
+.tick-track li{display:flex;align-items:center;gap:0;white-space:nowrap;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.tick-track li::after{content:"";width:5px;height:5px;background:var(--lime);border-radius:50%;margin:0 22px;flex:0 0 auto}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker:hover .tick-track{animation-play-state:paused}
+
+/* ===== SECTION SHELL ===== */
+section{position:relative}
+.sec{padding:clamp(56px,9vh,100px) 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;gap:12px;margin-bottom:clamp(28px,4.5vh,44px)}
+.sec-head h2{font-size:clamp(30px,5.2vw,54px);max-width:20ch}
+.sec-head p{color:var(--soft);font-size:clamp(15.5px,1.8vw,18px);max-width:52ch}
+.kick{color:var(--green)}
+
+/* ===== SERVICES: hairline rows ===== */
+.rows{border-top:1px solid var(--ink)}
+.row{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,3vw,34px);
+  align-items:baseline;padding:clamp(18px,2.8vh,26px) 0;border-bottom:1px solid var(--line);
+  position:relative;
+}
+.row .n{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;color:var(--green)}
+.row h3{font-size:clamp(19px,2.4vw,26px);letter-spacing:-.02em}
+.row p{color:var(--soft);font-size:15px;max-width:46ch;margin-top:6px}
+.row .tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+@media (max-width:700px){
+  .row{grid-template-columns:auto minmax(0,1fr);gap:12px}
+  .row .tag{grid-column:2;justify-self:start;margin-top:8px}
+}
+
+/* ===== CREW ===== */
+.crew{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,44px);align-items:start}
+.crew-card{border-top:2px solid var(--ink);padding-top:16px}
+.crew-card .mono{color:var(--green);display:block;margin-bottom:8px}
+.crew-card h3{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}
+.crew-card p{color:var(--soft);font-size:15.5px}
+.crew-note{margin-top:clamp(24px,4vh,36px);border-left:3px solid var(--lime);padding:4px 0 4px 16px;font-size:15.5px;color:var(--soft);max-width:56ch}
+@media (max-width:700px){.crew{grid-template-columns:1fr}}
+
+/* ===== PULL QUOTE ===== */
+.pull{background:var(--ink);color:var(--paper);padding:clamp(60px,10vh,120px) 0;overflow:hidden}
+.pull .wrap{display:grid;gap:clamp(18px,3vh,26px)}
+.pull .mono{color:var(--lime)}
+.pull blockquote{margin:0;font-size:clamp(28px,5.4vw,62px);font-weight:700;letter-spacing:-.035em;line-height:1.02;max-width:24ch}
+.pull blockquote em{font-style:normal;color:var(--lime)}
+.pull .who{font-size:14px;color:rgba(244,241,233,.62)}
+.pull .who b{color:var(--paper);font-weight:500}
+.pull .stars{color:var(--lime);letter-spacing:.22em;font-size:13px}
+
+/* ===== LOCATIONS ===== */
+.locs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,28px)}
+.loc{
+  background:var(--card);border:1px solid var(--line);border-radius:4px;padding:clamp(22px,3.4vw,32px);
+  display:grid;gap:16px;align-content:start;
+}
+.loc h3{font-size:clamp(23px,3vw,30px);letter-spacing:-.02em}
+.loc .score{display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.loc .score s{display:block;width:5px;height:5px;border-radius:50%;background:var(--green);text-decoration:none}
+.loc address{font-style:normal;color:var(--soft);font-size:15.5px;line-height:1.55}
+.loc .tel{font-family:var(--mono);font-size:clamp(18px,2.4vw,22px);text-decoration:none;color:var(--ink);letter-spacing:-.01em}
+.loc .tel:hover{color:var(--green)}
+.hrs{display:grid;grid-template-columns:1fr auto;gap:0;border-top:1px solid var(--line-2);padding-top:12px}
+.hrs dt,.hrs dd{margin:0;padding:5px 0;font-size:14px}
+.hrs dt{color:var(--soft)}
+.hrs dd{text-align:right;font-family:var(--mono);font-size:13px;font-variant-numeric:tabular-nums}
+.hrs dd.shut{color:var(--soft)}
+.loc .map{display:inline-flex;align-items:center;min-height:44px;font-size:13.5px;font-weight:500;text-decoration:none;border-bottom:2px solid var(--ink);justify-self:start}
+.loc .map:hover{color:var(--green);border-color:var(--green)}
+@media (max-width:760px){.locs{grid-template-columns:1fr}}
+
+/* ===== REVIEWS ===== */
+.revs{border-top:1px solid var(--ink)}
+.rev{display:grid;gap:8px;padding:clamp(20px,3vh,28px) 0;border-bottom:1px solid var(--line)}
+.rev p{font-size:clamp(16px,1.85vw,18.5px);line-height:1.62;max-width:64ch}
+.rev .who{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.rev .who b{color:var(--ink);font-weight:500}
+.rev .stars{color:var(--green);letter-spacing:.2em;font-size:12px}
+
+/* ===== FINAL ===== */
+.final{background:var(--lime);color:var(--ink);padding:clamp(56px,9vh,100px) 0}
+.final h2{font-size:clamp(34px,7vw,76px);max-width:16ch}
+.final p{margin-top:14px;max-width:44ch;font-size:clamp(15.5px,1.9vw,18.5px);color:#2c3a10}
+.final .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(22px,3.6vh,32px)}
+.final .call{background:var(--ink);color:var(--paper)}
+.final .call:hover{background:#000}
+.final .ghost{border-color:var(--ink)}
+
+footer{padding:clamp(32px,5vh,48px) 0;color:var(--soft);font-size:13px}
+footer .wrap{display:grid;gap:8px}
+footer b{color:var(--ink);font-weight:700;font-size:15px}
+footer .fine{font-size:11.5px;line-height:1.6;color:#7b776d;max-width:76ch}
+
+/* ============ MOTION ============ */
+@supports (animation-timeline: scroll()){
+  .rail b{animation:bar linear both;animation-timeline:scroll(root block)}
+  @keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+}
+
+@supports (animation-timeline: view()){
+  .sec-head,.rows,.revs,.locs,.crew,.crew-note{
+    animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 55%;
+  }
+  @keyframes reveal{
+    from{opacity:0;transform:translateY(34px);clip-path:inset(0 0 14% 0)}
+    to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}
+  }
+  .rev{
+    animation:slideIn linear both;animation-timeline:view();animation-range:entry 0% entry 70%;
+  }
+  @keyframes slideIn{
+    from{opacity:0;transform:translateX(-22px)}
+    to{opacity:1;transform:none}
+  }
+  .rev:nth-child(even){animation-name:slideInR}
+  @keyframes slideInR{
+    from{opacity:0;transform:translateX(22px)}
+    to{opacity:1;transform:none}
+  }
+  .locs{animation-name:locIn}
+  @keyframes locIn{
+    from{opacity:0;transform:translateY(40px) scale(.985)}
+    to{opacity:1;transform:none}
+  }
+  .pull blockquote{
+    animation:track linear both;animation-timeline:view();
+    animation-range:cover 0% cover 100%;
+  }
+  @keyframes track{
+    from{letter-spacing:-.075em;opacity:.35}
+    to{letter-spacing:-.035em;opacity:1}
+  }
+  .rows .row{
+    animation:rowIn linear both;animation-timeline:view();animation-range:entry 0% entry 85%;
+  }
+  @keyframes rowIn{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:none}
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .hero h1 .line > span{transform:none}
+  .hi::after{transform:scaleX(1)}
+  .rail{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="rail" aria-hidden="true"><i></i><b></b></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#main"><span class="dot" aria-hidden="true"></span>Performance Lube 915 <span>El Paso</span></a>
+    <a class="call" href="tel:+19159750650">Call (915) 975-0650</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow mono"><s aria-hidden="true"></s>Two shops. One crew.</p>
+        <h1>
+          <span class="line"><span>Oil, brakes</span></span>
+          <span class="line"><span>and straight</span></span>
+          <span class="line"><span>answers.</span></span>
+          <span class="line"><span><em class="hi">No upselling.</em></span></span>
+        </h1>
+        <p class="lede">Express oil changes, brakes, AC, batteries and diagnostics. <b>4.9 stars from 242 reviews</b> at Gateway, and a second shop out on Desert Meadows.</p>
+        <div class="hero-cta">
+          <a class="call" href="tel:+19159750650">Call Gateway (915) 975-0650</a>
+          <a class="ghost" href="#locations">Both locations</a>
+        </div>
+      </div>
+
+      <aside class="board" aria-label="Shop locations">
+        <div class="board-head"><b>Pit board</b><em>2 shops</em></div>
+        <a class="slot" href="tel:+19159750650">
+          <span class="nm"><i>01</i>Gateway</span>
+          <span class="ad">905 Gateway S Blvd<br>El Paso, TX 79903</span>
+          <span class="ph">(915) 975-0650</span>
+        </a>
+        <a class="slot" href="tel:+19159751087">
+          <span class="nm"><i>02</i>Eastside</span>
+          <span class="ad">3548 Desert Meadows Rd<br>El Paso, TX 79938</span>
+          <span class="ph">(915) 975-1087</span>
+        </a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="tick-track">
+      <ul>
+        <li>Express oil changes</li><li>Brake rotors</li><li>Fuel injector cleaning</li><li>AC service</li><li>Batteries</li><li>Diagnostics</li><li>State inspections</li><li>Tires and TPMS</li>
+      </ul>
+      <ul>
+        <li>Express oil changes</li><li>Brake rotors</li><li>Fuel injector cleaning</li><li>AC service</li><li>Batteries</li><li>Diagnostics</li><li>State inspections</li><li>Tires and TPMS</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick mono">What they do</p>
+        <h2>Everything your car asks for</h2>
+        <p>Oil and filters, brakes, AC, batteries, diagnostics and inspections, at both shops.</p>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <span class="n">01</span>
+          <div><h3>Express oil change</h3><p>In and out, oil and filter, the fluids checked while it is on the rack.</p></div>
+          <span class="tag">Both shops</span>
+        </div>
+        <div class="row">
+          <span class="n">02</span>
+          <div><h3>Brakes and rotors</h3><p>Pads and rotors done properly, with the old parts shown to you if you want to see them.</p></div>
+          <span class="tag">Both shops</span>
+        </div>
+        <div class="row">
+          <span class="n">03</span>
+          <div><h3>AC and fuel injectors</h3><p>Compressors, recharge and injector cleaning. The two jobs the reviews keep mentioning.</p></div>
+          <span class="tag">Both shops</span>
+        </div>
+        <div class="row">
+          <span class="n">04</span>
+          <div><h3>Batteries and diagnostics</h3><p>Tested, replaced and the fault traced rather than guessed at.</p></div>
+          <span class="tag">Both shops</span>
+        </div>
+        <div class="row">
+          <span class="n">05</span>
+          <div><h3>Tires and TPMS</h3><p>Tire service and TPMS replacement at the Eastside shop on Desert Meadows.</p></div>
+          <span class="tag">Eastside</span>
+        </div>
+        <div class="row">
+          <span class="n">06</span>
+          <div><h3>State inspections</h3><p>One customer was in and out in ten minutes. Booked around your day.</p></div>
+          <span class="tag">Both shops</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREW -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick mono">The crew</p>
+        <h2>The names that keep showing up</h2>
+        <p>Read the reviews and the same two names come up again and again.</p>
+      </div>
+      <div class="crew">
+        <div class="crew-card">
+          <span class="mono">Gateway</span>
+          <h3>Paul</h3>
+          <p>Price matched a quote from another shop and stuck to it. Test drove a customer&rsquo;s car himself after the job to make sure the part worked.</p>
+        </div>
+        <div class="crew-card">
+          <span class="mono">Both shops</span>
+          <h3>Rene</h3>
+          <p>Fit a customer in last minute on a used vehicle, stayed past closing, and walked them through the whole thing.</p>
+        </div>
+      </div>
+      <p class="crew-note">A customer with a 15 vehicle fleet brought one truck in, then said every one of them was coming here from now on.</p>
+    </div>
+  </section>
+
+  <!-- PULL QUOTE -->
+  <section class="pull" id="quote">
+    <div class="wrap">
+      <p class="mono">In their words</p>
+      <blockquote>Great prices, and they <em>won&rsquo;t overcharge you</em> for services you don&rsquo;t need.</blockquote>
+      <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+      <p class="who"><b>Edgar</b> &middot; Google review</p>
+    </div>
+  </section>
+
+  <!-- LOCATIONS -->
+  <section class="sec" id="locations">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick mono">Hours and location</p>
+        <h2>Pick the shop closer to you</h2>
+        <p>Same crew, same prices, either side of town.</p>
+      </div>
+      <div class="locs">
+        <article class="loc">
+          <h3>Gateway</h3>
+          <p class="score"><s aria-hidden="true"></s>4.9 &middot; 242 Google reviews</p>
+          <address>905 Gateway S Blvd<br>El Paso, TX 79903</address>
+          <a class="tel" href="tel:+19159750650">(915) 975-0650</a>
+          <dl class="hrs">
+            <dt>Mon &ndash; Fri</dt><dd>8:00 &ndash; 6:00</dd>
+            <dt>Saturday</dt><dd>8:00 &ndash; 2:00</dd>
+            <dt>Sunday</dt><dd class="shut">Closed</dd>
+          </dl>
+          <a class="map" href="https://maps.google.com/?q=Performance+Lube+915+905+Gateway+S+Blvd+El+Paso+TX+79903" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+        <article class="loc">
+          <h3>Eastside</h3>
+          <p class="score"><s aria-hidden="true"></s>5.0 &middot; 59 Google reviews</p>
+          <address>3548 Desert Meadows Rd<br>El Paso, TX 79938</address>
+          <a class="tel" href="tel:+19159751087">(915) 975-1087</a>
+          <dl class="hrs">
+            <dt>Mon &ndash; Fri</dt><dd>8:00 &ndash; 6:00</dd>
+            <dt>Saturday</dt><dd>8:00 &ndash; 2:00</dd>
+            <dt>Sunday</dt><dd class="shut">Closed</dd>
+          </dl>
+          <a class="map" href="https://maps.google.com/?q=Performance+Lube+915+3548+Desert+Meadows+Rd+El+Paso+TX+79938" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kick mono">Reviews</p>
+        <h2>What people say after</h2>
+      </div>
+      <div class="revs">
+        <article class="rev">
+          <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p>&ldquo;Pablo was very responsive and courteous to my emails. He even price matched a service quote from a different shop and stuck to that promise. Once my service was complete, he personally test drove my vehicle to ensure the part installed and worked properly.&rdquo;</p>
+          <p class="who"><b>Travis</b> &middot; Google review</p>
+        </article>
+        <article class="rev">
+          <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p>&ldquo;I drive all of the way from the westside for Paul&rsquo;s services. I&rsquo;ve been coming here for over 4 years and I will go nowhere else.&rdquo;</p>
+          <p class="who"><b>D Acosta</b> &middot; Google review</p>
+        </article>
+        <article class="rev">
+          <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p>&ldquo;Paul and Rene are awesome mechanics. They both have integrity and are honest. Having these qualities is very important to me.&rdquo;</p>
+          <p class="who"><b>A. Leon</b> &middot; Google review</p>
+        </article>
+        <article class="rev">
+          <p class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+          <p>&ldquo;I brought my vehicle in with a bad AC compressor and fuel injectors in need of cleaning. They took care of both issues at a reasonable price.&rdquo;</p>
+          <p class="who"><b>Terry Onyia</b> &middot; Google review</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final">
+    <div class="wrap">
+      <h2>Need it looked at?</h2>
+      <p>Call the shop nearest you and tell them what the car is doing. They will tell you what it needs.</p>
+      <div class="btns">
+        <a class="call" href="tel:+19159750650">Gateway (915) 975-0650</a>
+        <a class="call" href="tel:+19159751087">Eastside (915) 975-1087</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Performance Lube 915</b>
+    <span>905 Gateway S Blvd, El Paso, TX 79903 &middot; 3548 Desert Meadows Rd, El Paso, TX 79938</span>
+    <p class="fine">Concept page built by Tiny Harbor Goods for Performance Lube 915. Hours, services, ratings and reviews shown here come from the shops&rsquo; public Google listings and their own published material.</p>
+  </div>
+</footer>
+
+</body>
+</html>
